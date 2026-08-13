@@ -1,0 +1,711 @@
+@font-face {
+    font-family: "Pretendard";
+    src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Thin.woff2")
+        format("woff2");
+    font-weight: 100;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Pretendard";
+    src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-ExtraLight.woff2")
+        format("woff2");
+    font-weight: 200;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Pretendard";
+    src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Light.woff2")
+        format("woff2");
+    font-weight: 300;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Pretendard";
+    src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Regular.woff2")
+        format("woff2");
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Pretendard";
+    src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Medium.woff2")
+        format("woff2");
+    font-weight: 500;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Pretendard";
+    src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-SemiBold.woff2")
+        format("woff2");
+    font-weight: 600;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Pretendard";
+    src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Bold.woff2")
+        format("woff2");
+    font-weight: 700;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Pretendard";
+    src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-ExtraBold.woff2")
+        format("woff2");
+    font-weight: 800;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Pretendard";
+    src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Black.woff2")
+        format("woff2");
+    font-weight: 900;
+    font-display: swap;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Pretendard";
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #02060c;
+}
+
+a,
+a:link,
+a:visited {
+    color: inherit;
+    text-decoration: none;
+}
+
+li {
+    list-style: none;
+}
+
+header {
+    width: 100%;
+    background: rgba(17, 17, 22, 0.35);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.01);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
+
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 20;
+    padding: 0.5rem 0;
+    width: 100%;
+}
+
+header .container {
+    padding: 0 1rem;
+}
+
+/* 네비게이션 바 폭을 좁게 설정 (참고 사이트 스타일) */
+.container {
+    max-width: 48rem; /* 폭을 좁게 고정 */
+    margin-inline: auto;
+}
+
+nav {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    font-size: 1rem;
+    line-height: 1.5rem;
+}
+
+/* 브랜드 로고 */
+a.home h2 {
+    color: oklch(0.871 0.006 286.286);
+    padding: 0.5rem;
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+    font-weight: 600;
+    letter-spacing: -0.05em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+a.home h2 span {
+    width: 1.25rem;
+    transition-property: transform;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 300ms;
+}
+
+/* 브랜드 옆 소형 링크 */
+.pages {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+.pages a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 16px;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+}
+
+.pages a:hover {
+    opacity: 1;
+}
+
+.pages a.github {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.pages a.github svg {
+    display: block;
+    height: 1em;
+    width: 1em;
+}
+
+/* 좌측 요소와 우측 버튼 사이를 넓혀주는 공간 */
+.distance {
+    flex: 0.95;
+}
+
+/* 스위치 전체 크기 지정 */
+.theme-toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 76px;
+    height: 40px;
+}
+
+/* 기본 체크박스 숨기기 */
+.theme-toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+/* 배경 트랙 스타일 */
+.theme-toggle-switch .slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #52525c; /* 트랙 배경색 (어두운 회색) */
+    border-radius: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8px; /* 머티리얼 아이콘 크기에 맞춰 패딩 미세 조절 */
+    box-sizing: border-box;
+}
+
+/* 고정 머티리얼 아이콘 스타일 */
+.theme-toggle-switch .material-icons {
+    font-size: 20px; /* 아이콘 크기 */
+    user-select: none;
+    transition:
+        color 0.3s ease,
+        opacity 0.3s ease;
+    z-index: 3; /* ★ 핵심: 노브(z-index: 2)보다 위에 오도록 설정 */
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 움직이는 흰색 원형 노브 */
+.theme-toggle-switch .knob {
+    position: absolute;
+    height: 32px;
+    width: 32px;
+    left: 4px;
+    bottom: 4px;
+    background-color: #ffffff;
+    border-radius: 50%;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 2; /* ★ 아이콘보다는 아래, 배경보다는 위 */
+}
+
+/* -------------------------------------------
+   1. 초기 상태 (체크 해제: 낮 모드 - 노브가 왼쪽에 있음)
+------------------------------------------- */
+
+/* 왼쪽 해 아이콘: 흰색 노브 위에 있으므로 '어두운 색'으로 변경 */
+.theme-toggle-switch .icon-sun {
+    color: black;
+    opacity: 1;
+}
+
+/* 오른쪽 달 아이콘: 어두운 트랙 위에 있으므로 '밝은 회색'으로 표시 */
+.theme-toggle-switch .icon-moon {
+    color: black;
+    opacity: 1;
+}
+
+.theme-toggle-switch .icon-moon.blink {
+    animation: colorBlink 0.3s ease-in-out;
+}
+
+@keyframes colorBlink {
+    0% {
+        color: black;
+    }
+    50% {
+        color: white; /* 중간에 흰색으로 반전 */
+    }
+    100% {
+        color: black;
+    }
+}
+/* -------------------------------------------
+   2. 체크 상태 (다크 모드: 노브가 오른쪽으로 이동)
+------------------------------------------- */
+
+/* 흰색 원형 노브 오른쪽으로 이동 */
+.theme-toggle-switch input:checked + .slider .knob {
+    transform: translateX(36px);
+}
+
+/* 왼쪽 해 아이콘: 이제 어두운 트랙 위에 있으므로 '밝은 회색'으로 변경 */
+.theme-toggle-switch input:checked + .slider .icon-sun {
+    color: #d4d4d8;
+    opacity: 1;
+}
+
+/* 오른쪽 달 아이콘: 흰색 노브 위로 올라왔으므로 '어두운 색(검은색)'으로 변경 */
+.theme-toggle-switch input:checked + .slider .icon-moon {
+    color: #000000;
+    opacity: 1;
+}
+
+/* 햄버거 버튼 (화면 크기 상관없이 항상 노출) */
+button.menu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 5px;
+    color: #fff;
+    padding: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+button.menu:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.hamber {
+    position: relative;
+    display: inline-block;
+    position: relative;
+    text-align: left;
+}
+
+/* 햄버거 클릭 시 내려오는 드롭다운 메뉴 */
+.links {
+    position: absolute;
+    top: 50px;
+    right: 0;
+    width: 180px;
+    background-color: #2d2d30;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    list-style: none;
+    padding: 8px 0;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+
+    /* 우측 위 기준점 지정 */
+    transform-origin: top right;
+
+    /* 초기 애니메이션 상태 */
+    opacity: 0;
+    transform: scale(0.75);
+    pointer-events: none; /* 숨겨져 있을 때 클릭 방지 */
+
+    /* 부드러운 전환 효과 */
+    transition:
+        opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.links.active {
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: auto;
+}
+
+.links li a {
+    display: block;
+    padding: 10px 16px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: background-color 0.15s;
+}
+
+.links li a:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+main {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    color: white;
+    background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8));
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+}
+
+main .container {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 50px;
+}
+
+main > video {
+    position: absolute;
+    inset: 0;
+    height: 120%;
+    width: 100%;
+    z-index: 0;
+    object-fit: cover;
+    transform: translate3d(0, 0, 0);
+    transform-origin: center center;
+    will-change: transform;
+    filter: brightness(0.5);
+}
+
+main .swiper-container {
+    margin: 0 auto;
+    height: 40px;
+    width: 160px;
+    overflow: hidden;
+    background-color: transparent;
+    border: 3px solid #ffc940;
+    border-radius: 15px;
+}
+
+main .swiper-slide {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+main .swiper-slide a {
+    color: #ffc940;
+}
+
+main h2 {
+    font-size: 3.5rem;
+    margin: 2rem 0;
+    letter-spacing: 3px;
+    text-align: center;
+}
+
+main h2 span.editable {
+    color: #ffc940;
+}
+
+main .swiper-slide .anime span {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(0.6em);
+    animation: textUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes textUp {
+    from {
+        opacity: 0;
+        transform: rotateY(90deg) translateY(0.6em);
+    }
+
+    to {
+        opacity: 1;
+        transform: rotateY(0deg) translateY(0);
+    }
+}
+
+main .separate {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0 10px;
+}
+
+main .separate hr {
+    width: 200px;
+    opacity: 0.5;
+}
+main .separate span {
+    font-size: 3rem;
+}
+
+main p {
+    max-width: 500px;
+    margin: 0 auto;
+    font-size: 1.25rem;
+}
+
+main .circle-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+    height: 80px;
+    margin: 0 auto;
+}
+
+main .circle-wrapper::before,
+main .circle-wrapper::after {
+    width: inherit;
+    height: inherit;
+    content: "";
+    display: block;
+    position: absolute;
+    top: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 1px solid white;
+    border-radius: 50%;
+}
+
+main .circle-wrapper::before {
+    animation: ripple 1s ease-in-out infinite;
+    position: absolute;
+    top: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 0;
+}
+
+@keyframes ripple {
+    0% {
+        transform: translateX(-50%) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(-50%) scale(1.5);
+        opacity: 0;
+    }
+}
+
+main button.circle {
+    position: relative;
+    z-index: 1;
+    background-color: transparent;
+    border: none;
+    font-size: 2rem;
+    color: white;
+    animation: upDown 1.2s ease-in-out infinite;
+}
+
+main button.circle span {
+    font-size: 2rem;
+}
+
+@keyframes upDown {
+    0% {
+        transform: translateY(48px);
+    }
+    50% {
+        transform: translateY(60px);
+    }
+    100% {
+        transform: translateY(48px);
+    }
+}
+
+section {
+    height: 120vh;
+    background: #02060c;
+    position: relative;
+}
+
+/* 2x2 CSS Grid 레이아웃 */
+.stats-grid {
+    padding: 4rem 5rem;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    width: 100%;
+    max-width: 600px;
+    padding: 20px;
+}
+
+/* 기본 카드 구조 */
+.stat-card {
+    position: relative;
+    border-radius: 20px;
+    padding: 2px;
+    background: linear-gradient(
+        135deg,
+        rgba(255, 182, 193, 0.95) 0%,
+        rgba(255, 204, 128, 0.9) 16%,
+        rgba(255, 230, 153, 0.9) 30%,
+        rgba(163, 216, 166, 0.9) 46%,
+        rgba(140, 196, 255, 0.9) 62%,
+        rgba(164, 138, 255, 0.9) 78%,
+        rgba(255, 171, 214, 0.9) 100%
+    );
+    background-size: 180% 180%;
+    box-shadow: 0 12px 24px rgba(91, 121, 196, 0.15);
+    animation:
+        moveGradient 7s ease-in-out infinite alternate,
+        glowPulse 3.5s ease-in-out infinite;
+}
+
+@keyframes moveGradient {
+    0% {
+        background-position: 0% 50%;
+    }
+    100% {
+        background-position: 100% 50%;
+    }
+}
+
+@keyframes glowPulse {
+    0%,
+    100% {
+        box-shadow: 0 10px 28px rgba(103, 128, 255, 0.12);
+    }
+    50% {
+        box-shadow: 0 14px 36px rgba(137, 164, 255, 0.22);
+    }
+}
+
+/* 둥근 흰색/연회색 상단 컨텐츠 박스 */
+.card-content {
+    background-color: black;
+    border-radius: 18px;
+    padding: 24px 16px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+/* 아이콘 */
+.icon {
+    font-size: 1.5rem;
+    margin-bottom: 4px;
+    color: white;
+}
+
+/* 숫자 스타일 */
+.number {
+    font-size: 1.8rem;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+/* 각각의 테마 색상 */
+.blue .number {
+    color: #3b66ff;
+}
+.red .number {
+    color: #f85858;
+}
+.yellow .number {
+    color: #fbc02d;
+}
+.green .number {
+    color: #2eb872;
+}
+
+/* 단위 텍스트 */
+.unit {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-left: 2px;
+}
+
+/* 하단 라벨 */
+.label {
+    color: white;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-top: 2px;
+}
+
+.firstSection {
+    margin: 0 auto;
+    max-width: 1320px;
+    position: relative;
+    padding: 4rem 5rem;
+}
+.firstSection .title {
+    padding-left: 30px;
+    margin-bottom: 3rem;
+}
+
+.firstSection .title h4 {
+    font-size: 1.35rem;
+    color: rgb(237, 72, 72);
+    position: relative;
+}
+
+.firstSection .title h2 {
+    font-size: 3.5rem;
+    color: white;
+}
+
+.overlay {
+    background-size: cover;
+    background-position: center;
+}
+
+.code-overlay {
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 1)),
+        url("assets/codes.jpg");
+}
+
+.exercise-overlay {
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 1)),
+        url("assets/exercise.jpg");
+}
+
+.sleep-overlay {
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 1)),
+        url("assets/sleep.jpg");
+}
+
+.others-overlay {
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 1)),
+        url("assets/others.jpg");
+}
